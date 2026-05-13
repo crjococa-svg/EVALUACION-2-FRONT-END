@@ -1,0 +1,143 @@
+/*  Estilos personalizados para la aplicación de pedidos de café */
+:root {
+    --cafe-dark: #3c2a21;
+    --cafe-medium: #5f4339;
+    --cafe-light: #e7dec8;
+    --accent: #d4a373;
+    --bg-light: #fdfaf5;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--accent);
+    color: var(--cafe-medium);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navegación elegante */
+.navbar {
+    background-color: var(--cafe-dark) !important;
+    border-bottom: 3px solid var(--accent);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--accent) !important;
+}
+
+.nav-link {
+    transition: color 0.3s ease;
+    margin: 0 10px;
+}
+
+.nav-link:hover {
+    color: var(--cafe-light) !important;
+}
+
+/* Estilo de Tarjetas y Contenedores */
+main {
+    flex: 1;
+}
+
+#content-main {
+    background: rgba(255, 245, 237, 0.992);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.705);
+    margin-bottom: 50px;
+}
+
+/* Botones Personalizados */
+.btn-primary {
+    background-color: var(--accent);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(25, 24, 24, 0.007);
+}
+
+.btn-success {
+    background-color: var(--accent);
+    border: none;
+    color: var(--cafe-dark);
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    background-color: #eb9e56;
+    color: rgb(212, 146, 92);
+}
+
+/* Formularios y Inputs */
+.form-control, .form-select {
+    border: 2px solid #eee;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent);
+    box-shadow: none;
+}
+
+/* Tabla de Pedidos */
+.table {
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: var(--cafe-light);
+    color: var(--cafe-dark);
+}
+
+/* Historial  */
+.list-group-item {
+    border: none;
+    border-left: 5px solid var(--accent);
+    margin-bottom: 15px;
+    border-radius: 10px !important;
+    background: #fff;
+    transition: transform 0.2s;
+}
+
+.list-group-item:hover {
+    transform: scale(1.01);
+}
+
+/* Footer */
+footer {
+    background-color: var(--cafe-dark);
+    color: var(--cafe-light);
+    padding: 30px 0;
+    text-align: center;
+    border-top: 5px solid var(--accent);
+}
+
+/* Responsive  */
+@media (max-width: 750px) {
+    #content-main {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+}
+
+/* Forzar que los enlaces mantengan el color crema y no cambien a morado */
+.navbar-nav .nav-link {
+    color: var(--accent) !important;
+}
