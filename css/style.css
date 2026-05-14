@@ -8,7 +8,7 @@
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: "Poppins", sans-serif;
     background-color: var(--accent);
     color: var(--cafe-medium);
     display: flex;
@@ -74,8 +74,8 @@ main {
 }
 
 .btn-success:hover {
-    background-color: #eb9e56;
-    color: rgb(212, 146, 92);
+    background-color: #efd488;
+    color: rgb(5, 5, 5);
 }
 
 /* Formularios y Inputs */

@@ -1,11 +1,11 @@
 // Variables Globales 
 let carritoActual = [];
-let historialPedidos = JSON.parse(localStorage.getItem('historial')) || [];
+let historialPedidos = JSON.parse(localStorage.getItem("historial")) || [];
 
 // 1. Inicialización y Carga de Componentes con fetch() 
-document.addEventListener('DOMContentLoaded', () => {
-    fetch('components/nav.html').then(res => res.text()).then(html => document.getElementById('nav-container').innerHTML = html);
-    loadPage('inicio');
+document.addEventListener("DOMContentLoaded", () => {
+    fetch("components/nav.html").then(res => res.text()).then(html => document.getElementById("nav-container").innerHTML = html);
+    loadPage("inicio");
 });
 
 // 2. Navegación Dinámica 
@@ -13,20 +13,20 @@ function loadPage(page) {
     fetch(`pages/${page}.html`)
         .then(res => res.text())
         .then(html => {
-            document.getElementById('content-main').innerHTML = html;
-            if(page === 'pedidos') initPedidoEvents();
-            if(page === 'historial') renderHistorial();
+            document.getElementById("content-main").innerHTML = html;
+            if(page === "pedidos") initPedidoEvents();
+            if(page === "historial") renderHistorial();
         });
 }
 
 // 3. Lógica de Negocio: Gestión de Pedidos 
 function initPedidoEvents() {
-    const form = document.getElementById('form-pedido');
-    form.addEventListener('submit', (e) => {
+    const form = document.getElementById("form-pedido");
+    form.addEventListener("submit", (e) => {
         e.preventDefault();
-        
-        const select = document.getElementById('producto');
-        const cantidad = parseInt(document.getElementById('cantidad').value);
+
+        const select = document.getElementById("producto");
+        const cantidad = parseInt(document.getElementById("cantidad").value);
         
         // Validación 
         if(!select.value || cantidad < 1) return alert("Datos inválidos");
@@ -44,7 +44,7 @@ function initPedidoEvents() {
 }
 
 function renderTablaPedido() {
-    const tbody = document.getElementById('tabla-resumen');
+    const tbody = document.getElementById("tabla-resumen");
     tbody.innerHTML = '';
     let total = 0;
 
@@ -58,7 +58,7 @@ function renderTablaPedido() {
                 <td>$${subtotal}</td>
             </tr>`;
     });
-    document.getElementById('total-pedido').innerText = total;
+    document.getElementById("total-pedido").innerText = total;
 }
 
 function finalizarPedido() {
@@ -73,14 +73,14 @@ function finalizarPedido() {
     };
 
     historialPedidos.push(pedidoFinal);
-    localStorage.setItem('historial', JSON.stringify(historialPedidos)); // Persistencia [cite: 82]
+    localStorage.setItem("historial", JSON.stringify(historialPedidos)); // Persistencia [cite: 82]
     carritoActual = [];
     alert("¡Pedido registrado con éxito!");
-    loadPage('historial');
+    loadPage("historial");
 }
 
 function renderHistorial() {
-    const container = document.getElementById('content-main');
+    const container = document.getElementById("content-main");
     let html = '<h2>Historial de Pedidos</h2><div class="list-group">';
     
     historialPedidos.reverse().forEach(p => {
