@@ -1,0 +1,39 @@
+<section id="pedido-section">
+    <h2>Registrar Nuevo Pedido</h2>
+    <form id="form-pedido" class="row g-3 mt-3">
+        <div class="col-md-6">
+            <label class="form-label">Producto</label>
+            <select id="producto" class="form-select" required>
+                <option value="">Seleccione un producto...</option>
+                <option value="Espresso" data-precio="1500">Espresso ($1.500)</option>
+                <option value="Capuccino" data-precio="2500">Capuccino ($2.500)</option>
+                <option value="Muffin" data-precio="1800">Muffin ($1.800)</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Cantidad</label>
+            <input type="number" id="cantidad" class="form-control" min="1" value="1" required>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-success w-100">Agregar</button>
+        </div>
+    </form>
+
+    <div class="mt-4">
+        <h4>Resumen Actual</h4>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cant.</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-resumen"></tbody>
+        </table>
+        <div class="text-end">
+            <h3>Total: $<span id="total-pedido">0</span></h3>
+            <button class="btn btn-primary" onclick="finalizarPedido()">Confirmar Pedido</button>
+        </div>
+    </div>
+</section>
