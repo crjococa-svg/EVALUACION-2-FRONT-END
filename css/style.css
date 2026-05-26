@@ -137,6 +137,33 @@ footer {
     }
 }
 
+.btn-danger {
+    background-color: #b73e3e; /* Un rojo cálido que combina con la paleta café */
+    border: none;
+    color: #fdfaf5;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    background-color: #8c2525;
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(183, 62, 62, 0.2);
+}
+
+.btn-danger:active {
+    transform: translateY(1px);
+}
+
+/* Alineación vertical para el botón dentro de la tabla */
+.table td {
+    vertical-align: middle;
+}
+
 /* Forzar que los enlaces mantengan el color crema y no cambien a morado */
 .navbar-nav .nav-link {
     color: var(--accent) !important;
