@@ -22,6 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loadPage("inicio");
 });
 
+// 2. Navegación Dinámica
 function loadPage(page) {
     fetch(`pages/${page}.html`)
         .then(res => res.text())
